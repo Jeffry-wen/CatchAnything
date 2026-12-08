@@ -1,0 +1,41 @@
+[
+  {
+    "sequence": "boat-4",
+    "title": "Fast motion",
+    "language": "white boat floating on the river",
+    "frames": 360,
+    "reference_fps": 30,
+    "seconds_to_frame_360": 2.736372344999999,
+    "full_sequence_auc": 0.9148315191268921,
+    "displayed_excerpt_mean_iou": 0.954150166572615,
+    "hardware": "2 × RTX 5090 · TensorRT",
+    "timing_scope": "Recorded time to output frame 360, including initialization. Excludes model loading, compilation, video preparation, and full-sequence final waiting.",
+    "run_scope": "Independent sequence runs; not simultaneous multi-stream throughput."
+  },
+  {
+    "sequence": "bird-17",
+    "title": "Similar-looking targets",
+    "language": "bird colored in yellow and green walking on the top of a birdcage",
+    "frames": 360,
+    "reference_fps": 30,
+    "seconds_to_frame_360": 2.9680192870000015,
+    "full_sequence_auc": 0.9051523804664612,
+    "displayed_excerpt_mean_iou": 0.9589988303433767,
+    "hardware": "2 × RTX 5090 · TensorRT",
+    "timing_scope": "Recorded time to output frame 360, including initialization. Excludes model loading, compilation, video preparation, and full-sequence final waiting.",
+    "run_scope": "Independent sequence runs; not simultaneous multi-stream throughput."
+  },
+  {
+    "sequence": "gorilla-6",
+    "title": "Appearance changes",
+    "language": "black gorilla  walking around a tree",
+    "frames": 360,
+    "reference_fps": 30,
+    "seconds_to_frame_360": 2.7347926469999986,
+    "full_sequence_auc": 0.9375963807106018,
+    "displayed_excerpt_mean_iou": 0.9654436320553221,
+    "hardware": "2 × RTX 5090 · TensorRT",
+    "timing_scope": "Recorded time to output frame 360, including initialization. Excludes model loading, compilation, video preparation, and full-sequence final waiting.",
+    "run_scope": "Independent sequence runs; not simultaneous multi-stream throughput."
+  }
+]
