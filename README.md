@@ -23,7 +23,7 @@ The site is static and has no runtime framework, CDN or external-font dependency
 
 ## Editing
 
-- `index.html`: title, sections, paper placeholders and text.
+- `index.html`: title, sections, paper links and text.
 - `site-data.js`: authors, affiliations, benchmark and efficiency tables.
 - `assets/data/videos.json` and `assets/data/featured.json`: video descriptions and selection.
 - `styles.css` and `app.js`: layout and interactive controls.
@@ -32,7 +32,7 @@ The site is static and has no runtime framework, CDN or external-font dependency
 
 ## Paper release and results
 
-The manuscript PDF is not included in the current repository tree or the Pages deployment. Both paper entries remain nonclickable **Coming soon** placeholders until the arXiv link is available.
+The manuscript PDF is not included in the current repository tree or the Pages deployment. Both paper entries link directly to the [arXiv PDF](https://arxiv.org/pdf/2612.09833).
 
 Benchmark accuracy, efficiency and ablation values follow the supplied manuscript tables. Individual video AUC, IoU and timing measurements are separately labeled demonstrations, not replacements for the paper’s dataset-level results.
 
