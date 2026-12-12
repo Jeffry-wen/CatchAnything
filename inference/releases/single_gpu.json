@@ -1,0 +1,264 @@
+{
+  "id": "CatchAnything",
+  "display_name": "CatchAnything",
+  "checkpoint_sha256": "653df8765c047a118bcd1dade426ace9d5c8157d380592c7b36a390d5e7879ea",
+  "assets": [
+    {
+      "kind": "fast",
+      "original": "artifact://fast/local_tracker.bin",
+      "sha256": "653df8765c047a118bcd1dade426ace9d5c8157d380592c7b36a390d5e7879ea"
+    },
+    {
+      "kind": "torch",
+      "original": "artifact://torch/hub/checkpoints/dinov2_vitl14_pretrain.pth",
+      "relative": "hub/checkpoints/dinov2_vitl14_pretrain.pth",
+      "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+    }
+  ],
+  "shared": [
+    {
+      "kind": "slow",
+      "relative": "Eagle_CODE_LICENSE",
+      "original": "artifact://slow/Eagle_CODE_LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "kind": "slow",
+      "relative": "LICENSE",
+      "original": "artifact://slow/LICENSE",
+      "sha256": "fe39c45188adbde02599ed88f7e018a242a3e786ca1add8b35d264e89524bada"
+    },
+    {
+      "kind": "slow",
+      "relative": "PROJECT_CODE_LICENSE",
+      "original": "artifact://slow/PROJECT_CODE_LICENSE",
+      "sha256": "ac6a7c2d097e27802cad0586c6336ed14dbfef6e49f2452fe938f1f4b70f12d7"
+    },
+    {
+      "kind": "slow",
+      "relative": "README.md",
+      "original": "artifact://slow/README.md",
+      "sha256": "86e5210274e9c7f90c7a068b2576b629a8678f07c9e3dad685de99fd355585e2"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/added_tokens.json",
+      "original": "artifact://slow/base/added_tokens.json",
+      "sha256": "bd1eb5f352e3b06cabd5678cfd1774cd93abdef95bfd7f8199ca6f827c27f9b7"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/chat_template.jinja",
+      "original": "artifact://slow/base/chat_template.jinja",
+      "sha256": "d258f6ab644650ba68ff308eed07fb169cdef02f9ccfe70db6333d2324373dfa"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/config.json",
+      "original": "artifact://slow/base/config.json",
+      "sha256": "a38f116096d671520f410938ff550facb8b2819356001092564ab6f5c7b39168"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/configuration_tracking_anything.py",
+      "original": "artifact://slow/base/configuration_tracking_anything.py",
+      "sha256": "a22a3d332fb63bfc3e3953571a7df7f7fcc1aa4c14348051cddd983ad68ce7f2"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/generation_config.json",
+      "original": "artifact://slow/base/generation_config.json",
+      "sha256": "f15f5de33244a61325923e99bad2c061029acb8d6dd5c57f8458b3949ddd8f97"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/image_processing_locateanything.py",
+      "original": "artifact://slow/base/image_processing_locateanything.py",
+      "sha256": "5109868add766c7e244487ecfff6a6f5a4aa1497b38b385a33a969f12e23b4ec"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/memory_modules.py",
+      "original": "artifact://slow/base/memory_modules.py",
+      "sha256": "5e35977d9c3314b6873353d382b1a2fb422e8703097dbd7f941a40463790007c"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/merges.txt",
+      "original": "artifact://slow/base/merges.txt",
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00001-of-00002-filtered-001.safetensors",
+      "original": "artifact://slow/base/model-00001-of-00002-filtered-001.safetensors",
+      "sha256": "85d98aa1e0265c507630b6e3a5ac00ea78302711bce1b0be19fbd13b1ffbc305"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00001-of-00002-filtered-002.safetensors",
+      "original": "artifact://slow/base/model-00001-of-00002-filtered-002.safetensors",
+      "sha256": "50e2bfe65aad4870c2adf50493e65566669b904b350f3173fbc96c402cf4e09a"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00001-of-00002-filtered-003.safetensors",
+      "original": "artifact://slow/base/model-00001-of-00002-filtered-003.safetensors",
+      "sha256": "565919cbc30f6beba5b19895a98d002c73b82dabd9fb7e7c0ee8513fa6b612fb"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00001-of-00002-filtered-004.safetensors",
+      "original": "artifact://slow/base/model-00001-of-00002-filtered-004.safetensors",
+      "sha256": "cb0d4acbfb31e97cb187ba177389888790002ab45ae8b25c655439ea005d6003"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00001-of-00002-filtered-005.safetensors",
+      "original": "artifact://slow/base/model-00001-of-00002-filtered-005.safetensors",
+      "sha256": "1bf17485e70e1aa501983448d26db217e927a6a2bfd06e554d84a1aaabf1c489"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00001-of-00002-filtered-006.safetensors",
+      "original": "artifact://slow/base/model-00001-of-00002-filtered-006.safetensors",
+      "sha256": "ffe9dcb3465751eae34b246844aff2d2a568990b3c27ae43e94acb265993d8d0"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00002-of-00002-filtered-001.safetensors",
+      "original": "artifact://slow/base/model-00002-of-00002-filtered-001.safetensors",
+      "sha256": "02941706c057f375db17f6f3736b7abfbfc1ec2221eecf340e798dd293dd8bfd"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00002-of-00002-filtered-002.safetensors",
+      "original": "artifact://slow/base/model-00002-of-00002-filtered-002.safetensors",
+      "sha256": "08847b6a7e907aac4278ebad182fbe421302185f8b5716b219dd3fbf0eb38856"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model-00002-of-00002-filtered-003.safetensors",
+      "original": "artifact://slow/base/model-00002-of-00002-filtered-003.safetensors",
+      "sha256": "06955c928f7c3db02b8ea423531573ddb27594399662f22b31ced5137030a786"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/model.safetensors.index.json",
+      "original": "artifact://slow/base/model.safetensors.index.json",
+      "sha256": "78a27a69c2f7c6abeb50db0ec8a47991402fc7028f8546af6a88302d05a38317"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/modeling_tracking_anything.py",
+      "original": "artifact://slow/base/modeling_tracking_anything.py",
+      "sha256": "f62580efdd5e40750ae36e8b335abffb4e78837c84e89b137d34dc4b66800a43"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/preprocessor_config.json",
+      "original": "artifact://slow/base/preprocessor_config.json",
+      "sha256": "34f0dc33b40ee26d280d7ed93614c90b1d41a68d6ccfe5a8341e274e6169f94e"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/processing_locateanything.py",
+      "original": "artifact://slow/base/processing_locateanything.py",
+      "sha256": "682145ed054b1e912e66273b476e51a25b2d666d4a37b26385af9300b66d40d8"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/processing_tracking_anything.py",
+      "original": "artifact://slow/base/processing_tracking_anything.py",
+      "sha256": "d54f8d28d76b12a21c37d55d41703943fd96a92759ab68ac2f25f2e7fed5dcef"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/processor_config.json",
+      "original": "artifact://slow/base/processor_config.json",
+      "sha256": "1290eaff6d8e77b86f473f70b03ef5dedc211fc750f4cb063be5c0bc929ec877"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/special_tokens_map.json",
+      "original": "artifact://slow/base/special_tokens_map.json",
+      "sha256": "f468ff4aa319eb0883aabf57abc1700217624a6f8df18d083bc5141adecc30c3"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/tokenizer.json",
+      "original": "artifact://slow/base/tokenizer.json",
+      "sha256": "0d9545dee9cf0db2864fbd0c3353b7a3862c6bbcf1598eb8b9f757dc9fe30b16"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/tokenizer_config.json",
+      "original": "artifact://slow/base/tokenizer_config.json",
+      "sha256": "c268c56a74ad01de5aef505eafc8bdfbf22f69361e3cba34c507bdb0141f8033"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/tracking_anything_manifest.json",
+      "original": "artifact://slow/base/tracking_anything_manifest.json",
+      "sha256": "55eb2aea16956f47333415c44360af4d27e5cc1f2ef464a6f28de7740e8cf50e"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/tracking_anything_new_modules.safetensors",
+      "original": "artifact://slow/base/tracking_anything_new_modules.safetensors",
+      "sha256": "1c4607c22e0b75c627ac33bea556dbd757528198a55e0f3554a9859694da9a59"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/training_utils.py",
+      "original": "artifact://slow/base/training_utils.py",
+      "sha256": "2f4fc0e21432c9f6cf968c4703f05662246cc83e4f0832db41251fc5c89890e4"
+    },
+    {
+      "kind": "slow",
+      "relative": "base/vocab.json",
+      "original": "artifact://slow/base/vocab.json",
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "kind": "slow",
+      "relative": "inference_config.json",
+      "original": "artifact://slow/inference_config.json",
+      "sha256": "17c7517774c1cd0054a412b5808a7b351efa1800e8f8f698ff4462a448900be0"
+    },
+    {
+      "kind": "slow",
+      "relative": "model.safetensors",
+      "original": "artifact://slow/model.safetensors",
+      "sha256": "e5d672cfa20bb38c5ee2797dcb727bcb743cd113943821e36833c13d522b9cc1"
+    },
+    {
+      "kind": "slow",
+      "relative": "release.json",
+      "original": "artifact://slow/release.json",
+      "sha256": "386157dca82f036d322c1c165c71831a5549ca89342793b35bc9f6b8abbde377"
+    },
+    {
+      "kind": "slow",
+      "relative": "training_recipe.json",
+      "original": "artifact://slow/training_recipe.json",
+      "sha256": "83064853f55db3730c7cd4b09a075c05436e994b8a0d9bf2846fd2c1a4f2c7f8"
+    }
+  ],
+  "base_variant": "catchanything",
+  "parameters": {
+    "slow_fraction": 0.1,
+    "confidence_mean_threshold": 0.75,
+    "confidence_mean_window": 50,
+    "replay_max_steps": 10,
+    "replay_cache_frames": 512
+  },
+  "takeover_policy": "post_replay_main_instant_only",
+  "mean_gate_enabled": false,
+  "memory_visual_cache": true,
+  "instant_threshold": 0.6,
+  "fast_compile": true,
+  "compile_scope": "fast forward only",
+  "replay_storage": "cpu",
+  "replay_image_storage": "cpu-original-uint8-on-demand-upload"
+}

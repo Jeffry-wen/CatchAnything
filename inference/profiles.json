@@ -1,0 +1,26 @@
+{
+  "single_gpu": {
+    "name": "CatchAnything",
+    "single_gpu": true,
+    "preset": "graph",
+    "startup": "sync",
+    "replay_storage": "cpu",
+    "replay_cache_frames": 512,
+    "replay_max_steps": 10,
+    "memory_visual_cache": true,
+    "fast_compile": true,
+    "instant_threshold": 0.6
+  },
+  "dual_gpu_trt": {
+    "name": "CatchAnything-Accelerate",
+    "single_gpu": false,
+    "preset": "full",
+    "startup": "async",
+    "replay_storage": "gpu",
+    "replay_cache_frames": 96,
+    "replay_max_steps": 2,
+    "memory_visual_cache": false,
+    "fast_compile": false,
+    "instant_threshold": 0.75
+  }
+}

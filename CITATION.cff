@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the CatchAnything paper when using this software."
+title: "CatchAnything: Fast Tracking Meets Sparse Memory-Guided MLLM Grounding for Vision-Language Tracking"
+type: software
+authors:
+  - family-names: Wen
+    given-names: Jiawen
+  - family-names: Rong
+    given-names: Shuo
+  - family-names: Zhang
+    given-names: Tianran
+  - family-names: Wang
+    given-names: Shihao
+  - family-names: Sun
+    given-names: Penglei
+  - family-names: Song
+    given-names: Wenxuan
+  - family-names: Guo
+    given-names: Zhuoning
+  - family-names: Wei
+    given-names: Zhihao
+  - family-names: Zhang
+    given-names: Henghua
+  - family-names: Li
+    given-names: Haoang
+  - family-names: Chu
+    given-names: Xiaowen
+url: "https://jeffry-wen.github.io/CatchAnything/"
+identifiers:
+  - type: other
+    value: "arXiv:2612.09833"
+license: MIT

@@ -1,0 +1,19 @@
+{
+  "weights": {
+    "repo_id": "<organization>/CatchAnything",
+    "revision": "<immutable-commit>",
+    "patterns": [
+      "local_tracker.bin",
+      "semantic_grounder/**",
+      "torch/**"
+    ]
+  },
+  "environment": {
+    "repo_id": "<organization>/CatchAnything-Environment",
+    "revision": "<immutable-commit>",
+    "patterns": [
+      "catchanything.sif"
+    ],
+    "sha256": null
+  }
+}

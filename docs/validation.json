@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-12",
+  "scope": "Release checks only. No full benchmark repeat.",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "python": "3.10",
+  "torch": "2.7.1+cu128",
+  "tensorrt": "10.9.0.34",
+  "unit_tests_passed": 52,
+  "reference_traces_matched": 12,
+  "asset_files_verified": 40,
+  "tracker_source": {
+    "commit": "5260744ff0a65207a73289bbda1788c377d23bcc",
+    "matching_python_files": 758
+  },
+  "engine_checks": {
+    "reference": "One real input per engine compared with native inference",
+    "tracker_box_max_abs_error": 0.054534912109375,
+    "tracker_confidence_max_abs_error": 0.0,
+    "grounder_prefill": {
+      "shape": [
+        1,
+        1385,
+        2048
+      ],
+      "hidden_cosine": 0.9988245964050293,
+      "hidden_mean_abs_error": 0.0793374627828598,
+      "hidden_max_abs_error": 8.21875,
+      "kv_max_abs_error": 2.2421875,
+      "finite": true
+    }
+  },
+  "smoke_runs": [
+    {
+      "status": "pass",
+      "profile": "single_gpu",
+      "dataset": "tnl2k",
+      "full_benchmark": false,
+      "sequences": 2,
+      "initialized": 2,
+      "frames": 360,
+      "expected_backend": "compiled_graph",
+      "threshold": 0.6,
+      "verified_files": 40,
+      "ground_truth_initialization": false,
+      "first_frame_replaced_in_raw_output": false,
+      "grounding_requests_after_startup": [
+        1,
+        1
+      ],
+      "confirmed_at_zero_based_frames": [
+        10,
+        10
+      ],
+      "sequence_names": [
+        "TNL2K_test_subset_p2/advSamp_Baseball_game_002-Done",
+        "TNL2K_test_subset_p2/advSamp_Baseball_video_01-Done"
+      ],
+      "frames_per_sequence": [
+        180,
+        180
+      ],
+      "dropped_frames": 0,
+      "scoring_protocol": "mvlm-default-4186c8f-v1",
+      "graph_roles": [
+        "main",
+        "candidate"
+      ],
+      "packaging_comparison": {
+        "reference": "Initial release checkout with evaluation assets",
+        "repeat": "Isolated source tree with relocated weights and locally rebuilt engines where applicable",
+        "same_first_predictions": true,
+        "exact_xywh_matches": 360,
+        "total_frames": 360,
+        "mean_prediction_to_prediction_iou": 1.0,
+        "minimum_prediction_to_prediction_iou": 1.0,
+        "auc_percent_before_and_after": [
+          81.26983642578125,
+          81.26983642578125
+        ]
+      }
+    },
+    {
+      "status": "pass",
+      "profile": "dual_gpu_trt",
+      "dataset": "tnl2k",
+      "full_benchmark": false,
+      "sequences": 2,
+      "initialized": 2,
+      "frames": 360,
+      "expected_backend": "tensorrt",
+      "threshold": 0.75,
+      "verified_files": 40,
+      "ground_truth_initialization": false,
+      "first_frame_replaced_in_raw_output": false,
+      "grounding_requests_after_startup": [
+        2,
+        2
+      ],
+      "confirmed_at_zero_based_frames": [
+        41,
+        55
+      ],
+      "sequence_names": [
+        "TNL2K_test_subset_p2/advSamp_Baseball_game_002-Done",
+        "TNL2K_test_subset_p2/advSamp_Baseball_video_01-Done"
+      ],
+      "frames_per_sequence": [
+        180,
+        180
+      ],
+      "dropped_frames": 0,
+      "scoring_protocol": "mvlm-default-4186c8f-v1",
+      "graph_roles": [
+        "main",
+        "candidate"
+      ],
+      "packaging_comparison": {
+        "reference": "Initial release checkout with evaluation assets",
+        "repeat": "Isolated source tree with relocated weights and locally rebuilt engines where applicable",
+        "same_first_predictions": true,
+        "exact_xywh_matches": 3,
+        "total_frames": 360,
+        "mean_prediction_to_prediction_iou": 0.9745531029376282,
+        "minimum_prediction_to_prediction_iou": 0.6142079572204174,
+        "auc_percent_before_and_after": [
+          80.42327880859375,
+          80.48941040039062
+        ]
+      }
+    }
+  ],
+  "video_pipeline": {
+    "profile": "dual_gpu_trt",
+    "input_frames": 64,
+    "decoded_frames": 64,
+    "rendered_frames": 64,
+    "frame_rate": 30,
+    "annotations_provided": false
+  }
+}

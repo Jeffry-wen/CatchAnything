@@ -1,0 +1,74 @@
+[
+  {
+    "profile": "single_gpu",
+    "score": 0.2,
+    "invalid": false,
+    "sha256": "274a86c4bb49a0f7f428d6964a24b5151dff3d9e0bb91062b3ea126f994c5a7d"
+  },
+  {
+    "profile": "single_gpu",
+    "score": 0.2,
+    "invalid": true,
+    "sha256": "2d3c4c73bfc211ebbc0de942fb6a142f9941e531bc70fabb0cc9a13b3c5240a4"
+  },
+  {
+    "profile": "single_gpu",
+    "score": 0.6,
+    "invalid": false,
+    "sha256": "fb1c42c11a78d4c3eac5ec57ded5c0640053b92781448267afbbf569acb84d3a"
+  },
+  {
+    "profile": "single_gpu",
+    "score": 0.6,
+    "invalid": true,
+    "sha256": "6b5d8bda614f15ec2545a030b76feafa444d73303fd7d336333f881142f440e8"
+  },
+  {
+    "profile": "single_gpu",
+    "score": 0.95,
+    "invalid": false,
+    "sha256": "46cdbf02274c6bd1e383b89f24de35103eb4810d4fdbb6b0eac63f45660350a2"
+  },
+  {
+    "profile": "single_gpu",
+    "score": 0.95,
+    "invalid": true,
+    "sha256": "303a3badd0803d2bd9135fd865fa3d4373fdfffccf4053c0bab86e328d8476c3"
+  },
+  {
+    "profile": "dual_gpu_trt",
+    "score": 0.2,
+    "invalid": false,
+    "sha256": "81f657241e75d8e93a4794d6f6f3b3780521fb1fbcd73b4ec97064155b3ec992"
+  },
+  {
+    "profile": "dual_gpu_trt",
+    "score": 0.2,
+    "invalid": true,
+    "sha256": "ef93ce388bdce1622eace05a2af265a308149f8d2e9db50377f813a7c218eae3"
+  },
+  {
+    "profile": "dual_gpu_trt",
+    "score": 0.6,
+    "invalid": false,
+    "sha256": "0c20fd0d0d9cdd5e74546227401eba3a592530cd23f677e4fed6908488833b13"
+  },
+  {
+    "profile": "dual_gpu_trt",
+    "score": 0.6,
+    "invalid": true,
+    "sha256": "3f663bf5b8381c45d080ab25995321fc6617524f88361ec7bc4338f101da7fa5"
+  },
+  {
+    "profile": "dual_gpu_trt",
+    "score": 0.95,
+    "invalid": false,
+    "sha256": "7f50348e8250c34fb624037d44aa9d9becb81bfdb3968cf3f04d8ea1ac7a84e4"
+  },
+  {
+    "profile": "dual_gpu_trt",
+    "score": 0.95,
+    "invalid": true,
+    "sha256": "f6db187165938a1f49f0c4434b10ca6fb208890334669a7204a63f78e4dc588c"
+  }
+]
