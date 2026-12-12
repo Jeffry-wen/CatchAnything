@@ -1,4 +1,4 @@
-<h1 align="center">CatchAnything</h1>
+<h1 align="center">🎯 CatchAnything</h1>
 
 <p align="center">
   <strong>Fast Tracking Meets Sparse Memory-Guided MLLM Grounding<br>for Vision-Language Tracking</strong>
@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="#deploy-with-codex"><strong>🤖 Deploy with Codex</strong></a> ·
   <a href="docs/INSTALL.md">Installation</a> ·
   <a href="#quick-start-your-own-video">Quick Start</a> ·
   <a href="docs/INFERENCE.md">Inference Protocol</a> ·
@@ -20,11 +21,11 @@
 
 CatchAnything tracks a target from a natural language description without an initial bounding box. The **Local Tracker** follows the target frame by frame while the **Semantic Grounder** periodically checks its location using the **Hierarchical Memory Bank**. **Catch-Up Replay** brings delayed predictions to the current frame.
 
-## News
+## 📣 News
 
 - **2026-12-11** · Initial inference release for **CatchAnything** (single GPU) and **CatchAnything-Accelerate** (dual GPU, TensorRT). Training code will follow.
 
-## Inference modes
+## 🛰️ Inference modes
 
 | Model | CLI profile | GPUs | Local Tracker | Semantic Grounder |
 |---|---|---:|---|---|
@@ -33,7 +34,9 @@ CatchAnything tracks a target from a natural language description without an ini
 
 Both modes use the same weights. See the [inference settings](docs/INFERENCE.md) for differences in initialization and replay.
 
-## Downloads
+<a name="downloads"></a>
+
+## 📦 Downloads
 
 | Artifact | Download | Local destination |
 |---|---|---|
@@ -42,7 +45,40 @@ Both modes use the same weights. See the [inference settings](docs/INFERENCE.md)
 
 See the [installation guide](docs/INSTALL.md) for the directory structure and container setup.
 
-## Installation
+<a name="deploy-with-codex"></a>
+
+## 🤖 Deploy with Codex
+
+Paste this prompt into Codex on your GPU machine. Include a local video path and a target description, such as *“Track the cyclist in the yellow jacket who passes the bus.”*
+
+```text
+Set up CatchAnything on this machine and run a tracking demo.
+Use the current CatchAnything checkout or clone the main branch of
+https://github.com/Jeffry-wen/CatchAnything into a new directory.
+
+Read README.md and docs/INSTALL.md. Check Linux, the NVIDIA driver,
+available GPU memory and disk space. Use one idle GPU and the
+single_gpu profile. Create an isolated Python 3.10 environment,
+run bash scripts/install.sh, then run python -m unittest discover -s tests.
+
+Check weights/ first. If weights are missing and configs/downloads.json
+has a published repository and pinned revision, run
+python scripts/download_assets.py --artifact weights
+If the download is pending, ask me for the weight bundle.
+Verify it with python scripts/verify_assets.py --root weights.
+
+Ask for my video and target description if missing. Follow Quick Start
+to prepare the video. Run python -m inference.run with --check-only,
+then track with --max-frames 180 and no initial box. Use separate new
+output directories for preflight and tracking. Validate the tracking
+run with scripts/validate_run.py --run and check that initialized is 1.
+Render the annotated MP4 and confirm it plays. Report the commands,
+checks that passed, any blockers and the output path.
+```
+
+**Want the accelerated version?** Add *“After the single-GPU demo works, build the TensorRT engines on this machine and run the same clip with `dual_gpu_trt` on two idle GPUs.”*
+
+## 🛠️ Installation
 
 Linux, Python 3.10, an NVIDIA CUDA GPU, and the pinned CUDA 12.8 PyTorch stack are required. The reference hardware is RTX 5090 (32 GB). A supported NVIDIA driver and enough CPU RAM for original-resolution history are required; memory use grows with image size.
 
@@ -59,7 +95,9 @@ For dual-GPU TensorRT, additionally run:
 python -m pip install -r inference/requirements-tensorrt.txt
 ```
 
-## Quick start: your own video
+<a name="quick-start-your-own-video"></a>
+
+## 🎬 Quick start: your own video
 
 After installing the environment and weights:
 
@@ -78,7 +116,7 @@ python -m inference.tools.render --run outputs/demo --output outputs/demo.mp4
 
 Or supply `data/demo/frames/00000001.jpg`, `00000002.jpg`, ... and `data/demo/language.txt` directly. The decoded video FPS is saved for visualization; inference processes every frame without pacing. This release uses the known sequence length for its grounding interval. It is an offline streaming benchmark implementation, not a camera protocol with unknown future length.
 
-## Dual-GPU accelerated inference
+## ⚡ Dual-GPU accelerated inference
 
 Build engines on the destination GPU/software stack from a successful native reference run. Use a reference with a valid localization on its very first frame. Do not reuse engines from a different GPU, TensorRT version or checkpoint.
 
@@ -97,7 +135,7 @@ python -m inference.run --profile dual_gpu_trt \
 
 Engine builders record checkpoint hashes, numerical differences and hardware metadata. A one-input export check is not a full tracking-accuracy evaluation. Prefill inputs outside the engine profile fall back to native execution and are counted.
 
-## Benchmark evaluation
+## 📊 Benchmark evaluation
 
 Prepare the official dataset splits as described in [datasets](docs/DATASETS.md). All examples use language-only initialization.
 
@@ -119,7 +157,7 @@ Use a new output directory for every run. After a run completes, verify its sett
 
 See the [dataset guide](docs/DATASETS.md) for evaluation protocols and the [reproduction notes](docs/REPRODUCIBILITY.md) for timing and validation details.
 
-## Repository layout
+## 🗂️ Repository layout
 
 ```text
 inference/
@@ -139,7 +177,9 @@ docs/                installation, deployment and reproducibility details
 
 Training code and training-data construction are planned for a later release. The initial repository does not include datasets, checkpoints, generated engines, private paths or experiment queues. Some tensor/configuration field names are retained solely for compatibility with the released weights; they do not define additional public variants.
 
-## Citation
+<a name="citation"></a>
+
+## 📚 Citation
 
 ```bibtex
 @article{wen2026catchanything,
@@ -150,6 +190,6 @@ Training code and training-data construction are planned for a later release. Th
 }
 ```
 
-## License
+## 📄 License
 
 Project code follows the included [LICENSE](LICENSE). Dependencies and pretrained weights retain their own terms; see [THIRD_PARTY.md](THIRD_PARTY.md). A code license does not relicense the datasets or model artifacts.
