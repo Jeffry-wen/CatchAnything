@@ -1,8 +1,4 @@
-<h1 align="center">🎯 CatchAnything</h1>
-
-<p align="center">
-  <strong>Fast Tracking Meets Sparse Memory-Guided MLLM Grounding<br>for Vision-Language Tracking</strong>
-</p>
+<h1 align="center">CatchAnything: Fast Tracking Meets Sparse Memory-Guided MLLM Grounding for Vision-Language Tracking</h1>
 
 <p align="center">
   Jiawen&nbsp;Wen<sup>1</sup>, Shuo&nbsp;Rong<sup>1</sup>, Tianran&nbsp;Zhang<sup>1</sup>, Shihao&nbsp;Wang<sup>2</sup>, Penglei&nbsp;Sun<sup>1</sup>, Wenxuan&nbsp;Song<sup>1</sup>,<br>
