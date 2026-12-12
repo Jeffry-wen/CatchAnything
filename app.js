@@ -44,7 +44,6 @@ $('#show-more').onclick=()=>{limit+=12;renderGallery();};
 $('#autoplay-toggle').onclick=()=>{previews=!previews;watchPreviews();};
 $('#dataset-filter').onchange=e=>{dataset=e.target.value;limit=12;renderGallery();};
 if($('#open-timing-demo')) $('#open-timing-demo').onclick=e=>{e.preventDefault();openVideo('juggling');};
-$('#credits-button').onclick=()=>{document.querySelectorAll('video').forEach(v=>v.pause());$('#credits-modal').showModal();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause());else watchPreviews();});
 fetch('assets/data/videos.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
  videos=data;
@@ -57,7 +56,6 @@ fetch('assets/data/videos.json').then(r=>{if(!r.ok)throw Error(r.status);return 
  $('#scene-filters').innerHTML=scenes.map(s=>`<button data-scene="${esc(s)}" class="${s==='all'?'active':''}" aria-pressed="${s==='all'}">${s==='all'?'All scenes':s}</button>`).join('');
  $('#scene-filters').onclick=e=>{const b=e.target.closest('[data-scene]');if(!b)return;scene=b.dataset.scene;limit=12;$('#scene-filters').querySelectorAll('button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});renderGallery();};
  $('#dataset-filter').innerHTML+=[...new Set(videos.map(v=>v.dataset))].map(s=>`<option value="${s}">${s}</option>`).join('');
- $('#credits-list').innerHTML=videos.filter(v=>v.dataset==='In the wild').map(v=>`<div class="credit-item"><strong>${esc(v.title)}</strong> · ${esc(v.credit.author)}<br><a href="${esc(v.credit.source)}" target="_blank" rel="noopener">Source</a> · <a href="${esc(v.credit.license_url||v.credit.source)}" target="_blank" rel="noopener">${esc(v.credit.license)}</a><br>Changes: excerpted, resized and overlaid with unchanged model predictions; audio removed.</div>`).join('');
  renderGallery();
 }).catch(e=>{$('#video-grid').innerHTML='<p class="error">Videos could not be loaded. Serve this folder over HTTP (see README) and reload.</p>';console.error(e);});
 
