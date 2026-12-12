@@ -2,12 +2,12 @@
 
 Project website for **CatchAnything: Fast Tracking Meets Sparse Memory-Guided MLLM Grounding for Vision-Language Tracking**.
 
-This repository contains the project website. Research code, data preparation instructions and model releases are being organized and are marked **Coming soon** on the page.
+The `gh-pages` branch contains the project website. The [main branch](https://github.com/Jeffry-wen/CatchAnything/tree/main) contains the inference code and setup instructions.
 
 ## Preview locally
 
 ```bash
-git clone git@github.com:Jeffry-wen/CatchAnything.git
+git clone --single-branch --branch gh-pages git@github.com:Jeffry-wen/CatchAnything.git
 cd CatchAnything
 python3 scripts/build.py
 python3 -m http.server 8080 --directory dist
@@ -17,7 +17,7 @@ Open http://localhost:8080. Use an HTTP server rather than opening index.html di
 
 ## GitHub Pages
 
-In **Settings → Pages → Build and deployment**, select **GitHub Actions**. The included workflow publishes on pushes to main. The expected site address is https://jeffry-wen.github.io/CatchAnything/.
+Deployment is disabled while the repository is private. To publish after the repository becomes public, select **GitHub Actions** under **Settings → Pages → Build and deployment**. Allow the `gh-pages` branch in the `github-pages` deployment environment. Push a commit to `gh-pages` to deploy the static site at https://jeffry-wen.github.io/CatchAnything/. Changes on `main` do not deploy the website.
 
 The site is static and has no runtime framework, CDN or external-font dependency. All links are relative and support the repository subpath.
 
@@ -42,7 +42,7 @@ The gallery contains 37 curated tracking clips and a separate measured-timing re
 
 The timing replay follows recorded per-frame completion times, includes initialization and final waiting, and excludes weight loading, compilation and rendering. Reported headline FPS and latency come from the paper's LaSOT measurements, with hardware and GPU count explicitly labeled.
 
-Public-video sources, credits and licenses are available in the gallery dialogs and credits panel. Paper figures, benchmark imagery and third-party clips retain their respective rights and licenses.
+Public-video sources, credits and licenses are available in the gallery dialogs. Paper figures, benchmark imagery and third-party clips retain their respective rights and licenses.
 
 ## Accelerated timing showcase
 

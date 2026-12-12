@@ -1,8 +1,7 @@
 name: Deploy project page
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [gh-pages]
 permissions:
   contents: read
   pages: write
@@ -12,6 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
