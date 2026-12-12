@@ -123,7 +123,7 @@ python -m inference.run --profile single_gpu \
 python -m inference.tools.render --run outputs/demo --output outputs/demo.mp4
 ```
 
-Or supply `data/demo/frames/00000001.jpg`, `00000002.jpg`, ... and `data/demo/language.txt` directly. The decoded video FPS is saved for visualization; inference processes every frame without pacing. This release uses the known sequence length for its grounding interval. It is an offline streaming benchmark implementation, not a camera protocol with unknown future length.
+Or supply `data/demo/frames/00000001.jpg`, `00000002.jpg`, ... and `data/demo/language.txt` directly. The decoded video FPS is saved for visualization; inference processes every frame without pacing. It is an offline streaming benchmark implementation, not a camera protocol with unknown future length.
 
 ## ⚡ Dual-GPU accelerated inference
 
