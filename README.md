@@ -5,8 +5,20 @@
 </p>
 
 <p align="center">
+  Jiawen&nbsp;Wen<sup>1</sup>, Shuo&nbsp;Rong<sup>1</sup>, Tianran&nbsp;Zhang<sup>1</sup>, Shihao&nbsp;Wang<sup>2</sup>, Penglei&nbsp;Sun<sup>1</sup>, Wenxuan&nbsp;Song<sup>1</sup>,<br>
+  Zhuoning&nbsp;Guo<sup>1</sup>, Zhihao&nbsp;Wei<sup>3,4</sup>, Henghua&nbsp;Zhang<sup>3,5</sup>, Haoang&nbsp;Li<sup>1</sup>, Xiaowen&nbsp;Chu<sup>1</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup>&nbsp;The Hong Kong University of Science and Technology (Guangzhou)<br>
+  <sup>2</sup>&nbsp;The Hong Kong Polytechnic University · <sup>3</sup>&nbsp;Baidu<br>
+  <sup>4</sup>&nbsp;The Hong Kong University of Science and Technology<br>
+  <sup>5</sup>&nbsp;University of Science and Technology of China
+</p>
+
+<p align="center">
   <a href="https://jeffry-wen.github.io/CatchAnything/"><img alt="Project Page" src="https://img.shields.io/badge/Project_Page-155EEF?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white"></a>
-  <a href="#downloads">🎄 <img alt="Model weights – open-source release before December 25, 2026" src="https://img.shields.io/badge/Model_Weights-Before_Dec_25,_2026-13795B?style=for-the-badge&amp;labelColor=163458&amp;logo=huggingface&amp;logoColor=FFD54A"></a>
+  <a href="#downloads"><img alt="Model weights – open-source release before December 25, 2026 🎄" src="https://img.shields.io/badge/Model_Weights-Before_Dec_25,_2026_%F0%9F%8E%84-13795B?style=for-the-badge&amp;labelColor=163458&amp;logo=huggingface&amp;logoColor=FFD54A"></a>
   <a href="https://arxiv.org/abs/2612.09833"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2612.09833-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white"></a>
 </p>
 
@@ -41,8 +53,8 @@ Both modes use the same weights. See the [inference settings](docs/INFERENCE.md)
 
 | Artifact | Download | Local destination |
 |---|---|---|
-| Model weights | 🎄 **Open-source release before December 25, 2026** | `weights/` |
-| Environment image | **Coming soon** | `environment/catchanything.sif` |
+| Model weights | **Open-source release before December 25, 2026** 🎄 | `weights/` |
+| Environment image | **Release before December 25, 2026** 🎄 | `environment/catchanything.sif` |
 
 See the [installation guide](docs/INSTALL.md) for the directory structure and container setup.
 
