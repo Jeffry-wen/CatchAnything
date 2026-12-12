@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://jeffry-wen.github.io/CatchAnything/"><img alt="Project Page" src="https://img.shields.io/badge/Project_Page-155EEF?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white"></a>
-  <a href="#downloads"><img alt="Model Download – Coming Soon" src="https://img.shields.io/badge/Model_Download-Coming_Soon-176B87?style=for-the-badge&amp;labelColor=163458&amp;logo=huggingface&amp;logoColor=FFD54A"></a>
+  <a href="#downloads">🎄 <img alt="Model weights – open-source release before December 25, 2026" src="https://img.shields.io/badge/Model_Weights-Before_Dec_25,_2026-13795B?style=for-the-badge&amp;labelColor=163458&amp;logo=huggingface&amp;logoColor=FFD54A"></a>
   <a href="https://arxiv.org/abs/2612.09833"><img alt="Paper on arXiv" src="https://img.shields.io/badge/arXiv-2612.09833-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white"></a>
 </p>
 
@@ -16,6 +16,7 @@
   <a href="#quick-start-your-own-video">Quick Start</a> ·
   <a href="docs/INFERENCE.md">Inference Protocol</a> ·
   <a href="docs/REPRODUCIBILITY.md">Reproduction</a> ·
+  <a href="#results">Results</a> ·
   <a href="#citation">Citation</a>
 </p>
 
@@ -40,7 +41,7 @@ Both modes use the same weights. See the [inference settings](docs/INFERENCE.md)
 
 | Artifact | Download | Local destination |
 |---|---|---|
-| Model weights | **Coming soon** | `weights/` |
+| Model weights | 🎄 **Open-source release before December 25, 2026** | `weights/` |
 | Environment image | **Coming soon** | `environment/catchanything.sif` |
 
 See the [installation guide](docs/INSTALL.md) for the directory structure and container setup.
@@ -156,6 +157,50 @@ python -m inference.run --profile dual_gpu_trt --dataset lasot \
 Use a new output directory for every run. After a run completes, verify its settings and raw outputs with `python scripts/validate_run.py --run outputs/tnl2k`. A smoke test can add `--max-sequences 1 --max-frames 180`; it is not a full-benchmark score. Defaults preserve the original full sequence length for scheduling, even during a short test.
 
 See the [dataset guide](docs/DATASETS.md) for evaluation protocols and the [reproduction notes](docs/REPRODUCIBILITY.md) for timing and validation details.
+
+<a name="results"></a>
+
+## 🏆 Experimental results
+
+The two tables below reproduce the comparisons in our [paper](https://arxiv.org/pdf/2612.09833). All trackers start from a language description without an initial bounding box. Each dataset column reports **AUC / precision (P)** in percent. Higher is better for both metrics and FPS. **Bold** marks the best result and <ins>underlining</ins> marks the runner-up for each metric. A dash indicates an unreported result.
+
+### Table 1 · Language-guided tracking
+
+Accuracy was evaluated on one RTX 5090. We measured speed on LaSOT using one H100 or one RTX 5090.
+
+| Method | TNL2K | LaSOT | OTB99-Lang | TNLLT | H100<br>FPS ↑ | RTX 5090<br>FPS ↑ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| JointNLT | 54.70 / 54.93 | 57.34 / 59.17 | 58.44 / 76.54 | 49.51 / 52.95 | 46.51 | 29.54 |
+| UVLTrack-B | 54.82 / 56.61 | 57.30 / 60.21 | 60.97 / 77.06 | 48.46 / 53.27 | 68.42 | <ins>47.74</ins> |
+| UVLTrack-L | 58.28 / 60.98 | 60.09 / 63.75 | 64.24 / 82.77 | 54.30 / 59.92 | 37.78 | 22.87 |
+| QueryNLT | 53.30 / 53.00 | 54.20 / 55.00 | 61.20 / 81.00 | – | – | – |
+| MambaVLT | 58.40 / 58.90 | 55.80 / 57.20 | 58.90 / 79.20 | – | – | – |
+| SAVLT-B | 54.78 / 57.00 | 61.53 / 65.65 | 57.01 / 75.33 | 52.35 / 58.12 | 56.95 | 34.80 |
+| SAVLT-L | **59.59** / **63.74** | <ins>62.00</ins> / <ins>66.66</ins> | 53.40 / 73.61 | <ins>55.64</ins> / <ins>61.66</ins> | 27.56 | 22.20 |
+| UniSOT-L | 56.40 / 57.50 | 59.60 / 63.90 | 63.50 / 83.20 | – | – | – |
+| SVLTrack-L384 | 43.90 / 44.20 | 53.90 / 53.90 | **66.70** / **89.30** | – | – | – |
+| MVLM | 57.80 / 60.90 | 60.70 / 65.50 | 60.70 / 84.30 | 51.93 / 57.41 | <ins>72.57</ins> | 46.19 |
+| Elysium | 39.52 / 35.70 | 42.04 / 38.58 | 50.34 / 66.40 | 43.64 / 39.68 | 3.12 | 1.73 |
+| LocateAnything | 51.12 / 51.66 | 55.68 / 56.09 | 56.72 / 76.25 | 53.68 / 59.60 | 2.91 | 2.12 |
+| SAM3.1 | 27.36 / 27.79 | 42.13 / 42.31 | 43.07 / 58.52 | 40.43 / 45.39 | 14.21 | 7.06 |
+| Qwen3.5 | 45.12 / 41.98 | 52.03 / 53.13 | 51.50 / 74.79 | – | 0.57 | 0.40 |
+| R1-Track | 42.58 / 39.84 | 51.23 / 51.22 | 57.84 / 78.80 | 40.78 / 42.51 | 2.58 | 1.92 |
+| **CatchAnything** | <ins>58.80</ins> / <ins>63.19</ins> | **63.71** / **68.46** | <ins>65.87</ins> / <ins>87.17</ins> | **56.74** / **67.50** | **147.32** | **97.37** |
+
+### Table 2 · Zero-shot tracking
+
+| Method | LaSOT-ext | WebUOT | WebUAV |
+| :--- | ---: | ---: | ---: |
+| UVLTrack-L | 32.37 / 32.97 | 33.79 / 28.30 | 17.65 / 20.32 |
+| SAVLT-B | 34.89 / 36.59 | 37.91 / 32.56 | 17.44 / 18.08 |
+| SAVLT-L | 37.12 / 38.37 | 42.33 / 39.77 | 21.66 / 23.79 |
+| MVLM | 32.73 / 33.36 | 37.43 / 30.59 | 16.00 / 17.05 |
+| JointNLT | 35.19 / 36.20 | 34.41 / 26.53 | 17.27 / 19.01 |
+| Elysium | 25.39 / 22.58 | 32.30 / 22.60 | 16.49 / 18.79 |
+| LocateAnything | <ins>39.79</ins> / <ins>46.74</ins> | **46.15** / <ins>44.25</ins> | <ins>31.82</ins> / <ins>39.16</ins> |
+| SAM3.1 | 30.68 / 31.29 | 32.91 / 31.89 | 14.88 / 20.23 |
+| R1-Track | 34.40 / 36.54 | 35.43 / 28.69 | 26.38 / 32.29 |
+| **CatchAnything** | **43.73** / **47.38** | <ins>46.09</ins> / **44.83** | **37.32** / **46.90** |
 
 ## 🗂️ Repository layout
 

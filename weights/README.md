@@ -1,1 +1,3 @@
-Model downloads are pending publication. See ../README.md and ../configs/downloads.json. Do not substitute other checkpoints for the pinned release.
+🎄 **We will open-source the model weights before December 25, 2026.**
+
+See the [download section](../README.md#downloads) and [download configuration](../configs/downloads.json). Use the pinned release for reproducible inference.
