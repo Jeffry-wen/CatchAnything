@@ -1,0 +1,21 @@
+{
+  "weights": {
+    "repo_id": "jeffry77/CatchAnything",
+    "revision": "344dae9e0c85583f8f59ba42e90e21b960586293",
+    "patterns": [
+      "local_tracker.bin",
+      "semantic_grounder/**",
+      "torch/**",
+      "LICENSE",
+      "notices/**"
+    ]
+  },
+  "environment": {
+    "repo_id": null,
+    "revision": null,
+    "patterns": [
+      "catchanything.sif"
+    ],
+    "sha256": null
+  }
+}

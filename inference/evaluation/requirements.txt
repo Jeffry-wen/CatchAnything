@@ -1,0 +1,2 @@
+# Add to the existing inference environment for MGIT Excel annotations.
+openpyxl>=3.1,<4

@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-12",
+  "scope": "Local packaging and functionality checks only. The longer tests include the same two sequences as the capped runs. No full dataset rerun or live Hub downloads.",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "python": "3.10.12",
+  "torch": "2.7.1+cu128",
+  "tensorrt": "10.9.0.34",
+  "unit_tests_passed": 52,
+  "asset_files_verified": 40,
+  "tracker_source_commit": "5260744ff0a65207a73289bbda1788c377d23bcc",
+  "image_sha256": "be567072fdef00bd5092889882309205350f0a5f27beb87ef8348ff7b6177858",
+  "engine_checks": {
+    "reference": "One real input per engine compared with native inference",
+    "tracker_box_max_abs_error": 0.1673431396484375,
+    "tracker_confidence_max_abs_error": 0.0,
+    "tracker_features_cosine": 0.999997615814209,
+    "grounder_prefill": {
+      "shape": [
+        1,
+        1385,
+        2048
+      ],
+      "hidden_cosine": 0.9988245964050293,
+      "hidden_mean_abs_error": 0.0793374627828598,
+      "hidden_max_abs_error": 8.21875,
+      "kv_max_abs_error": 2.2421875,
+      "finite": true
+    }
+  },
+  "smoke_runs": [
+    {
+      "status": "pass",
+      "profile": "single_gpu",
+      "dataset": "tnl2k",
+      "full_benchmark": false,
+      "sequences": 2,
+      "initialized": 2,
+      "frames": 360,
+      "expected_backend": "compiled_graph",
+      "threshold": 0.6,
+      "verified_files": 40,
+      "ground_truth_initialization": false,
+      "first_frame_replaced_in_raw_output": false,
+      "grounding_requests_after_startup": [
+        1,
+        1
+      ],
+      "confirmed_at_zero_based_frames": [
+        10,
+        10
+      ],
+      "sequence_names": [
+        "TNL2K_test_subset_p2/advSamp_Baseball_game_002-Done",
+        "TNL2K_test_subset_p2/advSamp_Baseball_video_01-Done"
+      ],
+      "frames_per_sequence": [
+        180,
+        180
+      ],
+      "dropped_frames": 0,
+      "scoring_protocol": "mvlm-default-4186c8f-v1",
+      "graph_roles": [
+        "candidate",
+        "main"
+      ],
+      "packaging_comparison": {
+        "reference": "Prior release check with original asset hashes",
+        "repeat": "Cleaned weights in isolated SIF, engines built locally for the accelerated mode",
+        "same_first_predictions": true,
+        "exact_xywh_matches": 180,
+        "total_frames": 360,
+        "mean_prediction_to_prediction_iou": 0.988963044195198,
+        "minimum_prediction_to_prediction_iou": 0.5890725907979789,
+        "auc_percent_before_and_after": [
+          81.26983642578125,
+          81.25660705566406
+        ]
+      }
+    },
+    {
+      "status": "pass",
+      "profile": "dual_gpu_trt",
+      "dataset": "tnl2k",
+      "full_benchmark": false,
+      "sequences": 2,
+      "initialized": 2,
+      "frames": 360,
+      "expected_backend": "tensorrt",
+      "threshold": 0.75,
+      "verified_files": 40,
+      "ground_truth_initialization": false,
+      "first_frame_replaced_in_raw_output": false,
+      "grounding_requests_after_startup": [
+        2,
+        3
+      ],
+      "confirmed_at_zero_based_frames": [
+        44,
+        59
+      ],
+      "sequence_names": [
+        "TNL2K_test_subset_p2/advSamp_Baseball_game_002-Done",
+        "TNL2K_test_subset_p2/advSamp_Baseball_video_01-Done"
+      ],
+      "frames_per_sequence": [
+        180,
+        180
+      ],
+      "dropped_frames": 0,
+      "scoring_protocol": "mvlm-default-4186c8f-v1",
+      "graph_roles": [
+        "candidate",
+        "main"
+      ],
+      "packaging_comparison": {
+        "reference": "Prior release check with original asset hashes",
+        "repeat": "Cleaned weights in isolated SIF, engines built locally for the accelerated mode",
+        "same_first_predictions": true,
+        "exact_xywh_matches": 2,
+        "total_frames": 360,
+        "mean_prediction_to_prediction_iou": 0.9761452595784232,
+        "minimum_prediction_to_prediction_iou": 0.758495385380322,
+        "auc_percent_before_and_after": [
+          80.48941040039062,
+          81.04497528076172
+        ]
+      },
+      "prefill_counter_maxima": {
+        "prefill_calls": 12,
+        "native_calls": 0,
+        "profile_misses": 0,
+        "guard_fallbacks": 0
+      }
+    }
+  ],
+  "complete_sequence_runs": [
+    {
+      "status": "pass",
+      "profile": "single_gpu",
+      "dataset": "tnl2k",
+      "full_benchmark": false,
+      "sequences": 2,
+      "initialized": 2,
+      "frames": 980,
+      "expected_backend": "compiled_graph",
+      "threshold": 0.6,
+      "verified_files": 40,
+      "frames_per_sequence": [
+        713,
+        267
+      ],
+      "submissions": 7,
+      "deliveries": 5,
+      "candidate_evaluations": 5,
+      "candidate_rejections": 5,
+      "dropped_frames": 0
+    },
+    {
+      "status": "pass",
+      "profile": "dual_gpu_trt",
+      "dataset": "tnl2k",
+      "full_benchmark": false,
+      "sequences": 2,
+      "initialized": 2,
+      "frames": 980,
+      "expected_backend": "tensorrt",
+      "threshold": 0.75,
+      "verified_files": 40,
+      "frames_per_sequence": [
+        713,
+        267
+      ],
+      "submissions": 12,
+      "deliveries": 11,
+      "candidate_evaluations": 11,
+      "candidate_rejections": 11,
+      "dropped_frames": 0,
+      "prefill_counter_maxima": {
+        "prefill_calls": 19,
+        "native_calls": 8,
+        "profile_misses": 0,
+        "guard_fallbacks": 0
+      }
+    }
+  ],
+  "video_pipeline": {
+    "profiles": [
+      "single_gpu",
+      "dual_gpu_trt"
+    ],
+    "input_frames": 64,
+    "decoded_frames": 64,
+    "rendered_frames_per_profile": 64,
+    "frame_rate": 30,
+    "annotations_provided": false
+  },
+  "handover_checks": {
+    "single_gpu": {
+      "sequences": 4,
+      "frames": 2728,
+      "dropped_frames": 0,
+      "candidates": 12,
+      "aligned_replays": 12,
+      "accepted": 4,
+      "rejected": 8,
+      "accepted_frames": [
+        [
+          "TNL2K_test_subset_p6/NBA2k_Kawayi_video_23L-Done",
+          268,
+          0.5462
+        ],
+        [
+          "TNL2K_test_subset_p6/NBA2k_Kawayi_video_23L-Done",
+          841,
+          0.0
+        ],
+        [
+          "TNL2K_test_subset_p6/monitor_E-bike4",
+          308,
+          0.0031
+        ],
+        [
+          "TNL2K_test_subset_p6/monitor_E-bike4",
+          544,
+          0.0591
+        ]
+      ]
+    },
+    "dual_gpu_trt": {
+      "sequences": 4,
+      "frames": 2728,
+      "dropped_frames": 0,
+      "candidates": 28,
+      "aligned_replays": 27,
+      "accepted": 6,
+      "rejected": 22,
+      "accepted_frames": [
+        [
+          "TNL2K_test_subset_p6/NBA2k_Kawayi_video_23L-Done",
+          260,
+          0.002
+        ],
+        [
+          "TNL2K_test_subset_p6/NBA2k_Kawayi_video_23L-Done",
+          365,
+          0.0
+        ],
+        [
+          "TNL2K_test_subset_p6/NBA2k_Kawayi_video_23L-Done",
+          678,
+          0.0027
+        ],
+        [
+          "TNL2K_test_subset_p6/NBA2k_Kawayi_video_23L-Done",
+          888,
+          0.0012
+        ],
+        [
+          "TNL2K_test_subset_p6/monitor_E-bike4",
+          326,
+          0.0278
+        ],
+        [
+          "TNL2K_test_subset_p6/monitor_E-bike4",
+          607,
+          0.7283
+        ]
+      ],
+      "skipped_replay": [
+        {
+          "sequence": "TNL2K_test_subset_p2/advSamp_Baseball_video_01-Done",
+          "source_frame": 58,
+          "current_frame": 161,
+          "oldest_cached_frame": 66,
+          "capacity": 96,
+          "reason": "cache_interval_incomplete"
+        }
+      ]
+    }
+  },
+  "handover_scope": "Four complete TNL2K sequences per profile, including the first two and two selected to exercise recovery. Frame numbers are zero-based."
+}
