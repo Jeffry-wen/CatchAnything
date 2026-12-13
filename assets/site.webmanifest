@@ -1,0 +1,21 @@
+{
+  "name": "CatchAnything",
+  "short_name": "CatchAnything",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "theme_color": "#1557e8",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

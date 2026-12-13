@@ -1,0 +1,15 @@
+dist/
+*.zip
+scripts/*.local.json
+preview-*.png
+__pycache__/
+
+# Local provenance and regeneration inputs
+README.local.md
+CONTENT_NOTES.md
+author.txt
+scripts/prepare_*.py
+
+# Private manuscript files; no full paper is deployed
+*_sys.pdf
+CatchAnything.pdf
