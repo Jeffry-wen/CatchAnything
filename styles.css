@@ -123,3 +123,10 @@
 @media (max-width: 355px) {
   .showcase-picker button { padding: 8px 8px; font-size:12px; }
 }
+
+.headline-stats > div {
+  padding-inline: clamp(10px, 1.8vw, 20px);
+  text-align: center;
+}
+.headline-stats strong { white-space: nowrap; }
+.headline-stats p { text-wrap: balance; }
