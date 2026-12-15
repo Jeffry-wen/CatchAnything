@@ -7,6 +7,21 @@ $('#authors').innerHTML=SITE.authors.map(([n,a])=>`<span>${esc(n)}<sup>${a}</sup
 $('#affiliations').innerHTML=SITE.affiliations.map((a,i)=>`<span><sup>${i+1}</sup>${esc(a)}</span>`).join('');
 $('#menu').onclick=()=>{const open=$('#navlinks').classList.toggle('open');$('#menu').setAttribute('aria-expanded',open);};
 $('#navlinks').addEventListener('click',()=>{$('#navlinks').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');});
+// The narrated introduction starts only on a viewer's explicit request.
+const intro = $('#intro-player');
+const introButton = $('.intro-play');
+introButton.onclick = () => {
+  introButton.hidden = true;
+  intro.controls = true;
+  intro.play().catch(() => intro.focus());
+};
+intro.addEventListener('ended', () => {
+  intro.load();
+  intro.controls = false;
+  introButton.hidden = false;
+});
+intro.controls = false;
+introButton.hidden = false;
 function speed(hardware='5090'){
  const max=Math.max(...SITE.speed.map(r=>r[hardware]));
  $('#speed-chart').innerHTML=SITE.speed.map(r=>`<div class="speed-row ${r.ours?'ours':''}"><div class="speed-label">${r.name}<small>${r.gpu}${hardware==='5090'?` · P99 ${r.p99.toFixed(2)} ms`:''}</small></div><div class="bar-track" role="img" aria-label="${r.name}: ${r[hardware]} frames per second"><div class="bar-fill" style="--bar:${100*r[hardware]/max}%"></div></div><div class="speed-number">${r[hardware].toFixed(2)}<small>FPS</small></div></div>`).join('');
@@ -35,7 +50,7 @@ function openVideo(id){
  const v=videos.find(v=>v.id===id);if(!v)return;
  document.querySelectorAll('video').forEach(v=>v.pause());
  const c=v.credit;
- $('#modal-body').innerHTML=`<video class="modal-video" src="${v.video}" poster="${v.poster}" controls autoplay muted loop playsinline></video><div class="modal-heading"><h2>${esc(v.title)}</h2><span>${v.dataset} · ${v.scene}</span></div><p class="modal-prompt">“${esc(v.language)}”</p><div class="modal-detail"><div><p>${esc(v.note)}</p>${v.sequenceAUC?`<p class="modal-stat">Full-sequence AUC: ${(v.sequenceAUC*100).toFixed(2)}% · ${v.totalSequenceFrames} frames</p>`:''}${v.meanIoU?`<p class="modal-stat">Whole-sequence mean IoU: ${(v.meanIoU*100).toFixed(2)}%<br>Shown frames: ${v.firstFrame}–${v.lastFrame}</p>`:''}${v.recovery?`<p class="modal-stat">Handover at frame ${v.recovery.frame}: same-frame IoU ${(v.recovery.before*100).toFixed(1)}% → ${(v.recovery.after*100).toFixed(1)}%.</p>`:''}</div><div>${v.timing?`<p><strong>Recorded timing, RTX 5090</strong><br>${v.frames} frames · ${v.timing.video_duration_seconds.toFixed(2)} s of video<br>${v.timing.total_processing_seconds.toFixed(2)} s processing, including initialization and final waiting<br>${v.timing.stream_fps.toFixed(2)} stream FPS (excludes initialization and final waiting)</p>`:''}<p>${esc(c.author)} · ${esc(c.license)}${c.source?`<br><a href="${esc(c.source)}" target="_blank" rel="noopener">Original video & attribution</a>`:''}${c.license_url?` · <a href="${esc(c.license_url)}" target="_blank" rel="noopener">License</a>`:''}</p>${v.sourceSequence?`<p>Sequence: ${esc(v.sourceSequence)}</p>`:''}</div></div>`;
+ $('#modal-body').innerHTML=`<video class="modal-video" src="${v.video}" poster="${v.poster}" controls autoplay muted loop playsinline></video><div class="modal-heading"><h2>${esc(v.title)}</h2><span>${v.dataset} · ${v.scene}</span></div><p class="modal-prompt">“${esc(v.language)}”</p><div class="modal-detail"><div><p>${esc(v.note)}</p>${v.sequenceAUC?`<p class="modal-stat">Full-sequence AUC: ${(v.sequenceAUC*100).toFixed(2)}% · ${v.totalSequenceFrames} frames</p>`:''}${v.clipMeanIoU?`<p class="modal-stat">Clip mean IoU: ${v.clipMeanIoU.toFixed(3)}<br>Shown frames: ${v.firstFrame}–${v.lastFrame}</p>`:v.meanIoU?`<p class="modal-stat">Whole-sequence mean IoU: ${(v.meanIoU*100).toFixed(2)}%<br>Shown frames: ${v.firstFrame}–${v.lastFrame}</p>`:''}${v.recovery?`<p class="modal-stat">Handover at frame ${v.recovery.frame}: same-frame IoU ${(v.recovery.before*100).toFixed(1)}% → ${(v.recovery.after*100).toFixed(1)}%.</p>`:''}</div><div>${v.timing?`<p><strong>Recorded timing, RTX 5090</strong><br>${v.frames} frames · ${v.timing.video_duration_seconds.toFixed(2)} s of video<br>${v.timing.total_processing_seconds.toFixed(2)} s processing, including initialization and final waiting<br>${v.timing.stream_fps.toFixed(2)} stream FPS (excludes initialization and final waiting)</p>`:''}<p>${esc(c.author)} · ${esc(c.license)}${c.source?`<br><a href="${esc(c.source)}" target="_blank" rel="noopener">Original video & attribution</a>`:''}${c.license_url?` · <a href="${esc(c.license_url)}" target="_blank" rel="noopener">License</a>`:''}</p>${v.sourceSequence?`<p>Sequence: ${esc(v.sourceSequence)}</p>`:''}</div></div>`;
  $('#video-modal').showModal();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openVideo(b.dataset.open);});
@@ -48,8 +63,32 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)document.qu
 fetch('assets/data/videos.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
  videos=data;
  const featured=videos.filter(v=>v.featuredHero);
- $('#featured-grid').innerHTML=featured.map(v=>`<article class="featured-card"><div class="featured-heading"><span>${esc(v.heroTag)}</span><span class="featured-dataset">${esc(v.dataset)}</span></div><button class="featured-video" data-open="${v.id}" aria-label="Watch ${esc(v.title)}">${media(v)}<span class="featured-play" aria-hidden="true">▶</span></button><div class="featured-text"><p class="featured-prompt">“${esc(v.language)}”</p><div class="featured-score"><span>Full-sequence AUC</span><strong>${(v.sequenceAUC*100).toFixed(2)}<small>%</small></strong></div></div></article>`).join('');
-
+ function showClips(group) {
+   const grid=$('#featured-grid');
+   if (grid.dataset.group===group) return;
+   grid.querySelectorAll('video').forEach(video=>video.pause());
+   grid.dataset.group=group;
+   grid.innerHTML=featured.filter(v=>v.showcaseGroup===group).map(v=>`
+   <article class="featured-card">
+     <div class="featured-heading"><span>${esc(v.heroTag)}</span><span class="featured-dataset">${esc(v.dataset)}</span></div>
+     <button class="featured-video" data-open="${v.id}" aria-label="Watch ${esc(v.title)}">
+       ${media(v)}
+       <span class="featured-play" aria-hidden="true">▶</span>
+     </button>
+     <div class="featured-text">
+       <p class="featured-prompt">“${esc(v.language)}”</p>
+       <div class="featured-score">
+         <span>Frames <b>${v.firstFrame.toLocaleString('en-US')}–${v.lastFrame.toLocaleString('en-US')}</b></span>
+         <span>Clip mean IoU <strong>${v.clipMeanIoU.toFixed(3)}</strong></span>
+       </div>
+     </div>
+   </article>`).join('');
+ }
+ showClips('complex');
+ segments('data-challenge',group=>{
+   showClips(group);
+   watchPreviews();
+ });
  const order=['juggling','puppies','surfer'];
  if($('#hero-films')) $('#hero-films').innerHTML=order.map(id=>{const v=videos.find(x=>x.id===id);return `<button class="hero-film" data-open="${id}" aria-label="Watch ${esc(v.title)}">${media(v)}<small>LANGUAGE → TRACKING</small><span>${esc(v.title)}</span></button>`;}).join('');
  const scenes=['all',...new Set(videos.map(v=>v.scene))];

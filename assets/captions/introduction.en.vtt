@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:04.080 line:58%
+Three seals dive together.
+Can you follow just one?
+
+00:00:05.250 --> 00:00:08.010 line:83%
+Watch it turn and swim
+straight toward the camera.
+
+00:00:10.200 --> 00:00:13.250 line:82%
+That's the challenge behind CatchAnything.
+
+00:00:15.250 --> 00:00:17.470 line:9%
+We start with just a description.
+
+00:00:17.470 --> 00:00:19.980 line:9%
+Nobody draws a box around the target.
+
+00:00:20.350 --> 00:00:23.370 line:69%
+A large vision-language model can find it.
+
+00:00:23.370 --> 00:00:27.360 line:68%
+But if we wait for that model
+on every frame, the video stalls.
+
+00:00:27.800 --> 00:00:29.350 line:84%
+So we split the work.
+
+00:00:29.350 --> 00:00:33.550 line:86%
+A fast local tracker follows the target
+from frame to frame.
+
+00:00:34.000 --> 00:00:36.390 line:86%
+Meanwhile, a semantic grounder
+
+00:00:36.390 --> 00:00:39.520 line:86%
+periodically checks the whole image
+against the description.
+
+00:00:40.200 --> 00:00:42.200 line:83%
+That raises two questions.
+
+00:00:42.200 --> 00:00:45.250 line:84%
+How does the grounder remember
+which target we mean?
+
+00:00:45.650 --> 00:00:49.570 line:84%
+And what good is a correction
+if the target has already moved?
+
+00:00:50.200 --> 00:00:51.560 line:64%
+Look at this rider.
+
+00:00:51.560 --> 00:00:54.300 line:68%
+In just a few seconds, we go
+from a distant figure
+
+00:00:54.300 --> 00:00:57.610 line:78%
+to a close-up,
+and then a view from behind.
+
+00:01:00.150 --> 00:01:02.440 line:83%
+Our memory bank keeps the first view,
+
+00:01:02.440 --> 00:01:06.500 line:83%
+distinct past appearances,
+and reliable recent views.
+
+00:01:06.940 --> 00:01:10.100 line:83%
+Our encoder uses the description
+and the current image
+
+00:01:10.100 --> 00:01:13.500 line:22%
+to compress six views into 48 tokens.
+
+00:01:13.800 --> 00:01:16.270 line:22%
+A confidence bias steers attention
+
+00:01:16.270 --> 00:01:19.300 line:22%
+toward more reliable views
+of the same rider.
+
+00:01:20.100 --> 00:01:21.870 line:21%
+Now consider the delay.
+
+00:01:21.870 --> 00:01:24.480 line:21%
+By the time the grounder returns this box,
+
+00:01:24.480 --> 00:01:27.250 line:21%
+the train is already further down the track.
+
+00:01:27.550 --> 00:01:30.250 line:55%
+A second tracker starts at the old box.
+
+00:01:30.250 --> 00:01:33.250 line:54%
+It replays a sample of the frames we saved,
+
+00:01:33.250 --> 00:01:36.060 line:54%
+catching up in at most ten steps.
+
+00:01:37.650 --> 00:01:41.930 line:19%
+At frame 681, we're following
+the wrong carriage.
+
+00:01:42.950 --> 00:01:45.850 line:20%
+Its confidence falls below 0.6,
+
+00:01:45.850 --> 00:01:47.720 line:20%
+so we accept the correction.
+
+00:01:48.050 --> 00:01:50.860 line:21%
+On the very same frame,
+overlap with the ground truth
+
+00:01:50.860 --> 00:01:53.960 line:21%
+jumps from zero to nearly 88%.
+
+00:01:54.350 --> 00:01:56.500 line:21%
+The tracker stays on target.
+
+00:01:57.700 --> 00:01:59.680 line:70%
+We tested on seven benchmarks,
+
+00:01:59.680 --> 00:02:02.700 line:70%
+including aerial and underwater footage.
+
+00:02:04.000 --> 00:02:06.620 line:20%
+Adding catch-up raises the success score
+
+00:02:06.620 --> 00:02:09.790 line:20%
+by 2.72 percentage points.
+
+00:02:10.100 --> 00:02:12.410 line:21%
+With one RTX 5090,
+
+00:02:12.410 --> 00:02:15.990 line:21%
+CatchAnything processes
+over 97 frames per second.
+
+00:02:16.300 --> 00:02:19.160 line:21%
+With two GPUs and TensorRT,
+
+00:02:19.160 --> 00:02:22.180 line:21%
+that rises to 174.
+
+00:02:22.600 --> 00:02:24.400 line:82%
+Describe the target once.
+
+00:02:24.400 --> 00:02:26.870 line:82%
+CatchAnything keeps it in sight.
+
+00:02:27.200 --> 00:02:29.540 line:82%
+[Music fades]
+

@@ -26,10 +26,33 @@
   <img src="assets/affiliations/hkust.png" width="184" alt="">
 </div>
 <div class="hero-actions"><a class="button primary" href="https://arxiv.org/pdf/2612.09833" target="_blank" rel="noopener noreferrer">Paper <span>arXiv</span></a><a class="button" href="https://github.com/Jeffry-wen/CatchAnything" target="_blank" rel="noopener noreferrer">Code <span>GitHub ↗</span></a><a class="button" href="https://huggingface.co/jeffry77/CatchAnything" target="_blank" rel="noopener noreferrer">Weights <span>Hugging Face ↗</span></a></div>
-
+<div id="introduction" class="intro-film">
+  <video id="intro-player" controls playsinline preload="none"
+         poster="assets/posters/introduction.jpg" width="1920" height="1080"
+         aria-label="CatchAnything project introduction, 2 minutes 30 seconds">
+    <source src="assets/videos/introduction.mp4" type="video/mp4">
+    <track kind="captions" label="English" srclang="en" src="assets/captions/introduction.en.vtt">
+    <a href="assets/videos/introduction.mp4">Download the introduction (MP4)</a>
+  </video>
+  <button type="button" class="intro-play" hidden aria-controls="intro-player" aria-label="Play introduction, 2 minutes 30 seconds">
+    <span><svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path fill="currentColor" d="M1 1.5Q1 0 2.5 1L15 8Q16.5 9 15 10L2.5 17Q1 18 1 16.5Z"/></svg>Watch introduction <small>2:30</small></span>
+  </button>
+</div>
 </section>
 <section id="showcase" class="showcase-section"><div class="wrap">
-<div class="featured-intro"><p class="eyebrow">COMPLEX LANGUAGE. CONTINUOUS TRACKING.</p><p>Appearance, spatial relations and actions—one description to identify the target.</p></div><div id="featured-grid" class="featured-grid" aria-label="Four featured benchmark tracking videos"></div><p class="featured-note">Curated examples from saved benchmark evaluations. AUC is measured over each <strong>complete sequence</strong>, not the excerpt or the dataset average. Blue boxes are predictions; no ground-truth box is used for initialization.</p>
+<div class="section-heading featured-intro">
+  <p class="eyebrow">SHOWCASE</p>
+  <h2>Can you keep track?</h2>
+  <p>Follow the blue box as the target moves through the scene.</p>
+</div>
+<div class="showcase-picker">
+  <div class="segmented" role="group" aria-label="Choose tracking challenge">
+    <button type="button" data-challenge="complex" aria-controls="featured-grid" aria-pressed="true" class="active">Complex scenes</button>
+    <button type="button" data-challenge="similar" aria-controls="featured-grid" aria-pressed="false">Similar targets</button>
+  </div>
+</div>
+<div id="featured-grid" class="featured-grid" aria-live="polite" aria-label="Featured tracking clips"></div>
+<p class="featured-note">Tracking starts from text alone. Mean IoU covers the displayed frames. Open a clip to see the full-sequence AUC.</p>
 <figure class="showcase-film speed-film"><video data-src="assets/videos/recorded-speed-replay.mp4" poster="assets/posters/recorded-speed-replay.jpg" muted loop playsinline controls preload="none" aria-label="Recorded timing comparison: 12 seconds of video processed in 4.24 seconds"></video><figcaption><strong>12 seconds of video, processed in 4.24 seconds.</strong> The right panel follows recorded output timestamps from an RTX 5090 run. Includes initialization and final waiting; excludes loading, compilation and video preparation. This is a timing replay, not live browser inference.</figcaption></figure>
 <div class="accelerated-showcase">
 <div class="accelerated-heading"><p class="eyebrow">CATCHANYTHING · ACCELERATED</p><h2>More speed. The same target.</h2><p>Two RTX 5090 GPUs with TensorRT. Three scenes, replayed on one clock.</p></div>
