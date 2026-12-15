@@ -9,7 +9,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="assets/site.webmanifest">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/timing-replay.css">
 <script src="site-data.js" defer></script><script src="app.js" defer></script>
+<script src="assets/timing-replay.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,16 +55,39 @@
 </div>
 <div id="featured-grid" class="featured-grid" aria-live="polite" aria-label="Featured tracking clips"></div>
 <p class="featured-note">Tracking starts from text alone. Mean IoU covers the displayed frames. Open a clip to see the full-sequence AUC.</p>
-<figure class="showcase-film speed-film"><video data-src="assets/videos/recorded-speed-replay.mp4" poster="assets/posters/recorded-speed-replay.jpg" muted loop playsinline controls preload="none" aria-label="Recorded timing comparison: 12 seconds of video processed in 4.24 seconds"></video><figcaption><strong>12 seconds of video, processed in 4.24 seconds.</strong> The right panel follows recorded output timestamps from an RTX 5090 run. Includes initialization and final waiting; excludes loading, compilation and video preparation. This is a timing replay, not live browser inference.</figcaption></figure>
-<div class="accelerated-showcase">
-<div class="accelerated-heading"><p class="eyebrow">CATCHANYTHING · ACCELERATED</p><h2>More speed. The same target.</h2><p>Two RTX 5090 GPUs with TensorRT. Three scenes, replayed on one clock.</p></div>
-<figure class="showcase-film accelerated-film"><video data-src="assets/videos/accelerated-speed-wall.mp4" poster="assets/posters/accelerated-speed-wall.jpg" muted loop playsinline controls preload="none" aria-label="Three independent dual-GPU TensorRT timing replays: boat, parakeet and gorilla"></video><figcaption><strong>360 frames processed in 2.73–2.97 seconds.</strong> Each right-hand panel follows its own recorded output timestamps, including initialization. The left panels use a 30 FPS viewing reference: 360 benchmark frames are displayed over 12 seconds.</figcaption></figure>
-<div class="accelerated-cases">
-<article><span>FAST MOTION</span><h3>A boat at speed</h3><p>“white boat floating on the river”</p><dl><div><dt>Time to frame 360</dt><dd>2.74 s</dd></div><div><dt>Full-sequence AUC</dt><dd>91.48%</dd></div><div><dt>Shown frames · mean IoU</dt><dd>95.42%</dd></div></dl></article>
-<article><span>SIMILAR TARGETS</span><h3>The yellow-and-green bird</h3><p>“bird colored in yellow and green walking on the top of a birdcage”</p><dl><div><dt>Time to frame 360</dt><dd>2.97 s</dd></div><div><dt>Full-sequence AUC</dt><dd>90.52%</dd></div><div><dt>Shown frames · mean IoU</dt><dd>95.90%</dd></div></dl></article>
-<article><span>APPEARANCE CHANGES</span><h3>A gorilla moving around a tree</h3><p>“black gorilla  walking around a tree”</p><dl><div><dt>Time to frame 360</dt><dd>2.73 s</dd></div><div><dt>Full-sequence AUC</dt><dd>93.76%</dd></div><div><dt>Shown frames · mean IoU</dt><dd>96.54%</dd></div></dl></article>
-</div>
-<p class="accelerated-note">LaSOT sequences boat-4, bird-17 and gorilla-6; first 360 frames, with unchanged model predictions. These are independent recorded runs displayed together, not a simultaneous multi-stream benchmark. Times exclude model loading, compilation, video preparation and the final wait at the end of the full sequence. AUC covers each complete sequence; mean IoU covers the displayed excerpt. Playback is a timing replay, not live browser inference. <a href="assets/data/accelerated.json">View measurement details</a>.</p>
+<div id="speed-replay" class="recorded-replay" aria-labelledby="replay-headline" hidden>
+  <div class="section-heading">
+    <p class="eyebrow">SPEED REPLAY</p>
+    <h2 id="replay-headline">12 seconds of video in <span id="replay-best"></span></h2>
+  </div>
+  <div class="replay-choices" role="group" aria-label="Choose a clip"></div>
+  <div class="replay-screen">
+    <div class="replay-intro">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5m4 0h5a2 2 0 0 1 2 2v5m0 4v5a2 2 0 0 1-2 2h-5m-4 0H5a2 2 0 0 1-2-2v-5"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="replay-query"></span><span class="replay-source"></span>
+    </div>
+    <div class="replay-lanes"></div>
+    <video class="replay-master" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+    <div class="replay-controls">
+      <button class="replay-toggle" type="button" aria-label="Play replay">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path class="replay-go" d="M6 3.9v16.2a1 1 0 0 0 1.55.84l13-8.1a1 1 0 0 0 0-1.68l-13-8.1A1 1 0 0 0 6 3.9Z"/><path class="replay-stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+      </button>
+      <button class="replay-reset" type="button" aria-label="Restart replay" title="Restart replay">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></svg>
+      </button>
+      <span class="replay-time">0.00 s</span>
+      <input class="replay-seek" type="range" value="0" min="0" max="12" step="0.01" aria-label="Elapsed time in seconds">
+      <span class="replay-total">12.00 s</span>
+      <button class="replay-expand" type="button" aria-label="Enter full screen" title="Enter full screen">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </div>
+    <span class="replay-error" role="status" hidden>Unable to play this recording. Try another scene or reload the page.</span>
+  </div>
+  <div class="replay-summary">
+    <p class="replay-caption"></p>
+    <details><summary>Timing &amp; accuracy</summary><div class="replay-info"></div></details>
+  </div>
 </div>
 </div></section>
 <section id="highlights" class="section wrap"><div class="section-heading"><p class="eyebrow">HIGHLIGHTS</p><h2>Fast tracking meets semantic understanding</h2><p>Continuous visual localization and sparse, memory-guided reasoning in one tracking framework.</p></div><div class="headline-stats"><div><strong>97.37<span>FPS</span></strong><p>Single RTX 5090</p></div><div><strong>63.71<span>%</span></strong><p>LaSOT AUC</p></div><div><strong>48<span>tokens</span></strong><p>Compact visual memory</p></div><div><strong>7<span>benchmarks</span></strong><p>From everyday scenes to drones</p></div></div><div class="highlight-columns"><article><h3>Language-only initialization</h3><p>Identify a target with a natural-language description. No user-provided bounding box is needed.</p></article><article><h3>Memory-guided identity</h3><p>Long-term diversity and reliable recent observations help preserve the same instance through appearance changes.</p></article><article><h3>Delayed predictions, useful corrections</h3><p>Sparse catch-up propagates a historical grounding result forward before confidence-gated takeover.</p></article></div></section>

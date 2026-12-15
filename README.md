@@ -38,12 +38,14 @@ Benchmark accuracy, efficiency and ablation values follow the supplied manuscrip
 
 ## Results and media
 
-The gallery contains 37 curated tracking clips and a separate measured-timing replay. Opening examples display **whole-sequence AUC**; other qualitative examples display **mean IoU** where indicated. Curated examples are not dataset averages. Predictions were produced by saved evaluations, not by inference in the browser. Browser playback cadence is not model FPS.
+The gallery includes 48 tracking examples. Opening examples show the mean IoU for the displayed clip. Open a clip for its full-sequence AUC where available. The paper’s LaSOT measurements supply the overall FPS and latency results.
 
-The timing replay follows recorded per-frame completion times, includes initialization and final waiting, and excludes weight loading, compilation and rendering. Reported headline FPS and latency come from the paper's LaSOT measurements, with hardware and GPU count explicitly labeled.
+## Speed replay
 
-Public-video sources, credits and licenses are available in the gallery dialogs. Paper figures, benchmark imagery and third-party clips retain their respective rights and licenses.
+The speed comparison uses the first 360 frames of three LaSOT sequences (boat-4, bird-17 and gorilla-6). Each clip compares playback at a reference rate of 30 FPS with independent recordings of the single RTX 5090 and dual RTX 5090 TensorRT systems. Both runs use identical frames and language. Measured times include initialization through output 360 and exclude preparation, model loading, warm-up and the final wait at the end of the full sequence. Replay settings also differ between deployments.
 
-## Accelerated timing showcase
+A separate 300-frame juggling clip compares 25 FPS playback with the original single-GPU recording. Its 4.24 s measurement includes the final wait.
 
-The introductory timing replay is followed by three dual-GPU TensorRT examples from LaSOT: boat-4, bird-17 and gorilla-6. Each displays the first 360 predictions from its own recorded run. Right-hand frame selection uses cumulative measured frame times; the left is explicitly a 30 FPS viewing reference, not an assertion about original capture cadence. The three traces are independent, not simultaneous multi-stream throughput. Time to frame 360 includes initialization and excludes the full-sequence final wait. Full-sequence AUC and excerpt mean IoU are labeled separately in `assets/data/accelerated.json`. The original single-GPU public-video replay remains unchanged; these different scenes are not a controlled same-input speed comparison.
+Each replay uses one video stream containing the synchronized views. The player in `assets/timing-replay.js` displays them on one clock. The file `assets/data/timing-replays.json` stores cumulative completion times in microseconds for each frame, together with excerpt mean IoU and full-sequence AUC when available. The browser replays recorded predictions.
+
+Public-video sources, credits and licenses are available in the gallery dialogs and the juggling replay details. Paper figures, benchmark imagery and third-party clips retain their respective rights and licenses.
