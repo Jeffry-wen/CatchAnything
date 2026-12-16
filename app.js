@@ -22,13 +22,14 @@ intro.addEventListener('ended', () => {
 });
 intro.controls = false;
 introButton.hidden = false;
+const methodSources = new Map(SITE.results.map(r => [r.name, r.source]));
 function speed(hardware='5090'){
  const max=Math.max(...SITE.speed.map(r=>r[hardware]));
- $('#speed-chart').innerHTML=SITE.speed.map(r=>`<div class="speed-row ${r.ours?'ours':''}"><div class="speed-label">${r.name}<small>${r.gpu}${hardware==='5090'?` · P99 ${r.p99.toFixed(2)} ms`:''}</small></div><div class="bar-track" role="img" aria-label="${r.name}: ${r[hardware]} frames per second"><div class="bar-fill" style="--bar:${100*r[hardware]/max}%"></div></div><div class="speed-number">${r[hardware].toFixed(2)}<small>FPS</small></div></div>`).join('');
+ $('#speed-chart').innerHTML=SITE.speed.map(r=>`<div class="speed-row ${r.ours?'ours':''}"><div class="speed-label"><div class="speed-method">${esc(r.name)}<span class="method-source">${esc(methodSources.get(r.method || r.name))}</span></div><small>${r.gpu}${hardware==='5090'?` · P99 ${r.p99.toFixed(2)} ms`:''}</small></div><div class="bar-track" role="img" aria-label="${r.name}: ${r[hardware]} frames per second"><div class="bar-fill" style="--bar:${100*r[hardware]/max}%"></div></div><div class="speed-number">${r[hardware].toFixed(2)}<small>FPS</small></div></div>`).join('');
 }
 function results(metric='auc'){
  const i=metric==='auc'?0:1,max=SITE.datasets.map((_,j)=>Math.max(...SITE.results.map(r=>r.values[j]?.[i]??-1)));
- $('#results-table').innerHTML=`<caption class="sr-only">Full-dataset ${metric==='auc'?'AUC':'precision'} in percent, from the supplied paper.</caption><thead><tr><th scope="col">Method</th>${SITE.datasets.map(d=>`<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${SITE.results.map(r=>`<tr><th scope="row">${r.name}</th>${r.values.map((v,j)=>`<td class="${v&&v[i]===max[j]?'best':''}">${v?v[i].toFixed(2):'—'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ $('#results-table').innerHTML=`<caption class="sr-only">Full-dataset ${metric==='auc'?'AUC':'precision'} in percent, from the supplied paper.</caption><thead><tr><th scope="col">Method</th><th class="method-source" scope="col">Source</th>${SITE.datasets.map(d=>`<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${SITE.results.map(r=>`<tr><th scope="row">${esc(r.name)}</th><td class="method-source">${esc(r.source)}</td>${r.values.map((v,j)=>`<td class="${v&&v[i]===max[j]?'best':''}">${v?v[i].toFixed(2):'—'}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 function segments(attr, fn){document.querySelectorAll(`[${attr}]`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`[${attr}]`).forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});fn(b.getAttribute(attr));});}
 segments('data-hardware',speed);segments('data-metric',results);speed();results();

@@ -56,6 +56,7 @@ window.SITE = {
     {
       "5090": 174.07,
       "name": "CatchAnything · accelerated",
+      "method": "CatchAnything (Ours)",
       "gpu": "2 GPUs · TensorRT",
       "h100": 207.05,
       "p99": 12.57,
@@ -64,6 +65,7 @@ window.SITE = {
     {
       "5090": 97.37,
       "name": "CatchAnything",
+      "method": "CatchAnything (Ours)",
       "gpu": "Single GPU",
       "h100": 147.32,
       "p99": 22.08,
@@ -86,6 +88,7 @@ window.SITE = {
     {
       "5090": 2.12,
       "name": "LocateAnything (Hybrid)",
+      "method": "LocateAnything",
       "gpu": "Single GPU",
       "h100": 2.91,
       "p99": 752.77
@@ -103,6 +106,7 @@ window.SITE = {
   "results": [
     {
       "name": "JointNLT",
+      "source": "CVPR2023",
       "values": [
         [
           54.7,
@@ -136,6 +140,7 @@ window.SITE = {
     },
     {
       "name": "UVLTrack-B",
+      "source": "AAAI2024",
       "values": [
         [
           54.82,
@@ -160,6 +165,7 @@ window.SITE = {
     },
     {
       "name": "UVLTrack-L",
+      "source": "AAAI2024",
       "values": [
         [
           58.28,
@@ -193,6 +199,7 @@ window.SITE = {
     },
     {
       "name": "QueryNLT",
+      "source": "CVPR2024",
       "values": [
         [
           53.3,
@@ -214,6 +221,7 @@ window.SITE = {
     },
     {
       "name": "MambaVLT",
+      "source": "CVPR2025",
       "values": [
         [
           58.4,
@@ -235,6 +243,7 @@ window.SITE = {
     },
     {
       "name": "SAVLT-B",
+      "source": "TIP2025",
       "values": [
         [
           54.78,
@@ -268,6 +277,7 @@ window.SITE = {
     },
     {
       "name": "SAVLT-L",
+      "source": "TIP2025",
       "values": [
         [
           59.59,
@@ -301,6 +311,7 @@ window.SITE = {
     },
     {
       "name": "UniSOT-L",
+      "source": "TPAMI2026",
       "values": [
         [
           56.4,
@@ -322,6 +333,7 @@ window.SITE = {
     },
     {
       "name": "SVLTrack-L384",
+      "source": "CVPR2026",
       "values": [
         [
           43.9,
@@ -343,6 +355,7 @@ window.SITE = {
     },
     {
       "name": "MVLM",
+      "source": "CVPR2026",
       "values": [
         [
           57.8,
@@ -376,6 +389,7 @@ window.SITE = {
     },
     {
       "name": "Elysium",
+      "source": "ECCV2024",
       "values": [
         [
           39.52,
@@ -409,6 +423,7 @@ window.SITE = {
     },
     {
       "name": "LocateAnything",
+      "source": "ECCV2026",
       "values": [
         [
           51.12,
@@ -442,6 +457,7 @@ window.SITE = {
     },
     {
       "name": "SAM3.1",
+      "source": "ICLR2026",
       "values": [
         [
           27.36,
@@ -475,6 +491,7 @@ window.SITE = {
     },
     {
       "name": "Qwen3.5",
+      "source": "–",
       "values": [
         [
           45.12,
@@ -496,6 +513,7 @@ window.SITE = {
     },
     {
       "name": "R1-Track",
+      "source": "–",
       "values": [
         [
           42.58,
@@ -529,6 +547,7 @@ window.SITE = {
     },
     {
       "name": "CatchAnything (Ours)",
+      "source": "This work",
       "ours": true,
       "values": [
         [
