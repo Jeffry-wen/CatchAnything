@@ -491,7 +491,7 @@ window.SITE = {
     },
     {
       "name": "Qwen3.5",
-      "source": "–",
+      "source": "Alibaba",
       "values": [
         [
           45.12,
@@ -513,7 +513,7 @@ window.SITE = {
     },
     {
       "name": "R1-Track",
-      "source": "–",
+      "source": "arXiv 2025",
       "values": [
         [
           42.58,
