@@ -36,6 +36,33 @@
 
 CatchAnything tracks a target from a natural language description without an initial bounding box. The **Local Tracker** follows the target frame by frame while the **Semantic Grounder** periodically checks its location using the **Hierarchical Memory Bank**. **Catch-Up Replay** brings delayed predictions to the current frame.
 
+<p align="center">
+  <a href="https://jeffry-wen.github.io/CatchAnything/assets/videos/showcase-lantern.mp4"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/lantern-still.webp">
+    <img src="docs/showcase/lantern.webp" width="404" alt="LaSOT-ext. Tracking “yellow lantern flying in the sky with other lanterns”. Mean IoU 0.903.">
+  </picture></a>&emsp;
+  <a href="https://jeffry-wen.github.io/CatchAnything/assets/videos/showcase-seal.mp4"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/seal-still.webp">
+    <img src="docs/showcase/seal.webp" width="404" alt="WebUOT-1M. Tracking “The seal chasing schools of fish”. Mean IoU 0.964.">
+  </picture></a>
+</p>
+
+<p align="center">
+  <a href="https://jeffry-wen.github.io/CatchAnything/assets/videos/showcase-bird.mp4"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/bird-still.webp">
+    <img src="docs/showcase/bird.webp" width="404" alt="LaSOT. Tracking “bird colored in yellow and green walking on the top of a birdcage”. Mean IoU 0.934.">
+  </picture></a>&emsp;
+  <a href="https://jeffry-wen.github.io/CatchAnything/assets/videos/showcase-canopy.mp4"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/showcase/canopy-still.webp">
+    <img src="docs/showcase/canopy.webp" width="404" alt="WebUAV-3M. Tracking “The cyan sedan under the tree is driving to the right”. Mean IoU 0.925.">
+  </picture></a>
+</p>
+
+<p align="center">
+  <sub>Blue boxes show predictions. Select a clip to watch it at full resolution.</sub><br>
+  <a href="https://jeffry-wen.github.io/CatchAnything/#demos"><strong>More tracking examples ↗</strong></a>
+</p>
+
 ## 📣 News
 
 - **2026-12-12** · [Model weights and inference guide](https://huggingface.co/jeffry77/CatchAnything) are available for both deployment modes.
