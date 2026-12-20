@@ -85,7 +85,7 @@ Both modes use the same weights. See the [inference settings](docs/INFERENCE.md)
 |---|---|---|
 | Model weights | [Hugging Face](https://huggingface.co/jeffry77/CatchAnything) | `weights/` |
 
-The Semantic Grounder is for **non-commercial research and evaluation only** under the [NVIDIA model license](https://huggingface.co/jeffry77/CatchAnything/blob/344dae9e0c85583f8f59ba42e90e21b960586293/semantic_grounder/LICENSE).
+The Semantic Grounder is for **non-commercial research and evaluation only** under the [NVIDIA model license](https://huggingface.co/jeffry77/CatchAnything/blob/da78bc205a99bffa3bbb7fc08a53ac879e118e99/semantic_grounder/LICENSE).
 
 See the [installation guide](docs/INSTALL.md) for the directory structure and native environment setup.
 

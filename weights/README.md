@@ -1,8 +1,8 @@
 # CatchAnything weights
 
-[Model Card](https://huggingface.co/jeffry77/CatchAnything/blob/344dae9e0c85583f8f59ba42e90e21b960586293/README.md)
+[Model Card](https://huggingface.co/jeffry77/CatchAnything/blob/da78bc205a99bffa3bbb7fc08a53ac879e118e99/README.md)
 
-The Semantic Grounder is for **non-commercial research and evaluation only** under the [NVIDIA model license](https://huggingface.co/jeffry77/CatchAnything/blob/344dae9e0c85583f8f59ba42e90e21b960586293/semantic_grounder/LICENSE).
+The Semantic Grounder is for **non-commercial research and evaluation only** under the [NVIDIA model license](https://huggingface.co/jeffry77/CatchAnything/blob/da78bc205a99bffa3bbb7fc08a53ac879e118e99/semantic_grounder/LICENSE).
 
 Run these commands from the checkout after installation.
 

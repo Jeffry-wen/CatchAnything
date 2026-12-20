@@ -17,6 +17,7 @@ python scripts/verify_assets.py --root weights
 
 ```text
 weights/
+  config.json             # component paths and Local Tracker input sizes
   local_tracker.bin
   semantic_grounder/
     release.json

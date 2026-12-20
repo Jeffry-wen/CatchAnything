@@ -1,8 +1,9 @@
 {
   "weights": {
     "repo_id": "jeffry77/CatchAnything",
-    "revision": "344dae9e0c85583f8f59ba42e90e21b960586293",
+    "revision": "da78bc205a99bffa3bbb7fc08a53ac879e118e99",
     "patterns": [
+      "config.json",
       "local_tracker.bin",
       "semantic_grounder/**",
       "torch/**",
